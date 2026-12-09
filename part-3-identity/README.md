@@ -1,6 +1,6 @@
 # Part 3: Identity
 
-Post: [Protecting Microsoft Foundry, Part 3](https://cloud-secure.ai/2026/12/10/protecting-microsoft-foundry-part-3/)
+Post: [Protecting Microsoft Foundry, Part 3](https://cloud-secure.ai/2026/12/09/protecting-microsoft-foundry-part-3/)
 
 The key lesson from the lab: **check which identity your tools really use before you rely on a kill switch.** A Foundry tool set to managed identity authentication signs in as the Foundry project's managed identity, not the agent's Entra agent identity, so Conditional Access for agents does not apply to it.
 
