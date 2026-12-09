@@ -1,6 +1,6 @@
 # Part 2: Defender for Cloud and tracing
 
-Post: [Protecting Microsoft Foundry, Part 2](https://cloud-secure.ai/2026/12/10/protecting-microsoft-foundry-part-2/)
+Post: [Protecting Microsoft Foundry, Part 2](https://cloud-secure.ai/2026/12/09/protecting-microsoft-foundry-part-2/)
 
 ## Hunt-FoundryAgentXpiaAlerts.kql
 
