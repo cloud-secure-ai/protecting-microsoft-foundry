@@ -1,0 +1,33 @@
+// Protecting Microsoft Foundry - Part 2
+// Prompt injection alerts on Microsoft Foundry agents, summarised per agent.
+// Run in: Microsoft Defender XDR > Advanced hunting
+// Source: alerts raised by Microsoft Defender for Cloud AI threat protection
+//         (detection source "Security for AI"), for example
+//         "A cross or external prompt Injection attack (XPIA) was detected on an AI agent (Preview)".
+// Tip: these alerts can be Informational. Use this query (or a custom detection built on it)
+//      so they are not missed by queues that filter on Medium and above.
+//
+// Author: Seán O'Farrell
+// Website: https://cloud-secure.ai/
+
+let lookback = 7d;
+AlertInfo
+| where Timestamp > ago(lookback)
+| where DetectionSource == "Security for AI"
+| join kind=inner (
+    AlertEvidence
+    | where Timestamp > ago(lookback)
+    | where EntityType == "AIAgent"
+    | extend AF = parse_json(AdditionalFields)
+    | project AlertId,
+              AgentName = tostring(AF.AgentName),
+              AgentId = tostring(AF.AgentId),
+              HostingPlatform = tostring(AF.HostingPlatformType)
+  ) on AlertId
+| summarize Alerts = dcount(AlertId),
+            FirstSeen = min(Timestamp),
+            LastSeen = max(Timestamp),
+            Titles = make_set(Title),
+            Severities = make_set(Severity)
+          by AgentName, AgentId, HostingPlatform
+| order by Alerts desc
