@@ -2,14 +2,14 @@
 
 Companion scripts and hunting queries for the cloud-secure.ai series **Protecting Microsoft Foundry**: one Contoso agent, one controlled and benign simulated attack, four layers of protection.
 
-Start with the [series guide](https://cloud-secure.ai/2026/12/10/protecting-microsoft-foundry-series-guide/).
+Start with the [series guide](https://cloud-secure.ai/2026/12/09/protecting-microsoft-foundry-series-guide/).
 
 | Part | Topic | Post |
 |---|---|---|
-| 1 | Guardrails | [Part 1](https://cloud-secure.ai/2026/12/10/protecting-microsoft-foundry-part-1/) |
-| 2 | Defender for Cloud and tracing | [Part 2](https://cloud-secure.ai/2026/12/10/protecting-microsoft-foundry-part-2/) |
-| 3 | Identity: Entra Agent ID, least privilege, kill switches | [Part 3](https://cloud-secure.ai/2026/12/10/protecting-microsoft-foundry-part-3/) |
-| 4 | Purview | [Part 4](https://cloud-secure.ai/2026/12/10/protecting-microsoft-foundry-part-4/) |
+| 1 | Guardrails | [Part 1](https://cloud-secure.ai/2026/12/09/protecting-microsoft-foundry-part-1/) |
+| 2 | Defender for Cloud and tracing | [Part 2](https://cloud-secure.ai/2026/12/09/protecting-microsoft-foundry-part-2/) |
+| 3 | Identity: Entra Agent ID, least privilege, kill switches | [Part 3](https://cloud-secure.ai/2026/12/09/protecting-microsoft-foundry-part-3/) |
+| 4 | Purview | [Part 4](https://cloud-secure.ai/2026/12/09/protecting-microsoft-foundry-part-4/) |
 
 ## What is in this repo
 
