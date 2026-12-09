@@ -1,0 +1,20 @@
+// Protecting Microsoft Foundry - Part 3
+// Which identity are your Foundry agent tools really signing in with?
+// Tools that use "managed identity" authentication sign in as the Foundry PROJECT's
+// managed identity (named <foundry-account>/projects/<project>), not the agent's
+// Entra agent identity. Conditional Access for agents does not apply to these calls.
+// This query lists those sign-ins and the resources they reach.
+// Run in: Microsoft Defender XDR > Advanced hunting
+//
+// Author: Seán O'Farrell
+// Website: https://cloud-secure.ai/
+
+let lookback = 7d;
+EntraIdSpnSignInEvents
+| where Timestamp > ago(lookback)
+| where ServicePrincipalName has "/projects/"   // Foundry project managed identities
+| summarize SignIns = count(),
+            FirstSeen = min(Timestamp),
+            LastSeen = max(Timestamp)
+          by ServicePrincipalName, ServicePrincipalId, IsManagedIdentity, ResourceDisplayName, ErrorCode
+| order by ServicePrincipalName asc, SignIns desc
